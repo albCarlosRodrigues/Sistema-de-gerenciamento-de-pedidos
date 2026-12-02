@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: process-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/gerenciamento_pedidos}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: processa-pedido
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: record
+
+pedidos:
+  topico: ${KAFKA_TOPIC:gerenciamento-pedidos}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
